@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SITTA – Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="CSS/style.css"/>
+</head>
+<body>
+<!-- ===== PAGE LOGIN ===== -->
+<div id="page-login" class="page active" >
+  <div class="login-card">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;background:rgb(255, 255, 255);margin-bottom:16px">
+        <!-- <svg width="32" height="32" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> -->
+        <img src="Assets/Logo-UT.png" width="52" height="52" alt="">
+      </div>
+      <h1 style="font-size:24px;font-weight:800;color:#fff;letter-spacing:-.5px;margin:0">SITTA</h1>
+      <p style="font-size:13px;color:rgba(255,255,255,.5);margin:6px 0 2px">Sistem Informasi Tata Kelola Bahan Ajar</p>
+      <p style="font-size:11px;color:rgba(255,255,255,.3);margin:0">Universitas Terbuka</p>
+    </div>
+
+    <div style="margin-bottom:16px">
+      <label style="display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Email</label>
+      <input id="login-email" type="email" placeholder="email@ut.ac.id" class="login-input"/>
+    </div>
+    <div style="margin-bottom:20px">
+      <label style="display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Password</label>
+      <input id="login-password" type="password" placeholder="••••••••" class="login-input"
+        onkeyup="if(event.key==='Enter') doLogin()"/>
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Masuk ke SITTA</button>
+
+    <div style="display:flex;justify-content:space-between;margin-top:20px">
+      <button onclick="openModal('modal-lupa')"   style="font-size:12px;color:rgba(255,255,255,.5);background:none;border:none;cursor:pointer;font-family:inherit">Lupa Password?</button>
+      <button onclick="openModal('modal-daftar')" style="font-size:12px;color:#f59e0b;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600">Daftar Akun →</button>
+    </div>
+
+    <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)">
+      <p style="font-size:11px;color:rgba(255,255,255,.3);margin:0 0 8px;text-align:center">Akun demo:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="fillDemo('lutfidwi@ut.ac.id','lutfi123')"   style="flex:1;font-size:11px;padding:6px 8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:7px;color:rgba(255,255,255,.6);cursor:pointer;font-family:inherit">lutfidwi@ut.ac.id</button>
+        <button onclick="fillDemo('admin@ut.ac.id','admin123')" style="flex:1;font-size:11px;padding:6px 8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:7px;color:rgba(255,255,255,.6);cursor:pointer;font-family:inherit">admin@ut.ac.id</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Alert Login Gagal -->
+<div id="modal-alert-login" class="modal-overlay">
+  <div class="modal-box" style="text-align:center;max-width:360px">
+    <div style="font-size:48px;margin-bottom:12px">⚠️</div>
+    <h3 style="font-size:18px;font-weight:700;margin:0 0 8px">Login Gagal</h3>
+    <p style="font-size:14px;color:var(--muted);margin:0">Email / Password yang Anda masukkan <strong>salah</strong> atau tidak terdaftar dalam sistem. Silakan periksa kembali.</p>
+    <button class="btn-solid" onclick="closeModal('modal-alert-login')" style="width:100%;margin-top:24px;padding:12px">Coba Lagi</button>
+  </div>
+</div>
+
+<!-- Modal Lupa Password -->
+<div id="modal-lupa" class="modal-overlay">
+  <div class="modal-box">
+    <h3 style="font-size:18px;font-weight:700;margin:0 0 4px">🔐 Lupa Password</h3>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 20px">Masukkan email Anda untuk mendapatkan instruksi reset password.</p>
+    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Email Terdaftar</label>
+    <input type="email" placeholder="email@ut.ac.id" class="modal-input" style="margin-bottom:16px"/>
+    <div class="alert-box" style="margin-bottom:20px">📧 Fitur ini akan segera tersedia. Hubungi admin SITTA untuk reset password manual.</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-outline" onclick="closeModal('modal-lupa')">Tutup</button>
+      <button class="btn-solid"   onclick="closeModal('modal-lupa')">Kirim Email</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Daftar -->
+<div id="modal-daftar" class="modal-overlay">
+  <div class="modal-box">
+    <h3 style="font-size:18px;font-weight:700;margin:0 0 4px">📝 Daftar Akun Baru</h3>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 20px">Isi data diri Anda untuk mendaftar akun SITTA.</p>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Nama Lengkap</label>
+        <input type="text" placeholder="Nama Lengkap" class="modal-input"/>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Email</label>
+        <input type="email" placeholder="email@ut.ac.id" class="modal-input"/>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Role</label>
+        <select class="modal-input"><option>UPBJJ-UT</option><option>Puslaba</option><option>Fakultas</option></select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Password</label>
+        <input type="password" placeholder="Minimal 6 karakter" class="modal-input"/>
+      </div>
+    </div>
+    <div class="alert-box" style="margin-bottom:20px">ℹ️ Akun baru memerlukan verifikasi administrator sebelum dapat digunakan.</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-outline" onclick="closeModal('modal-daftar')">Batal</button>
+      <button class="btn-solid"   onclick="closeModal('modal-daftar');showToast('Pendaftaran berhasil! Tunggu verifikasi admin.')">Daftar Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" style="display:none;position:fixed;bottom:24px;right:24px;background:#1a3c6e;color:#fff;padding:14px 20px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9999;animation:popIn .2s ease"></div>
+
+<script src="JS/data.js"></script>
+<script src="JS/script.js"></script>
+</body>
+</html>

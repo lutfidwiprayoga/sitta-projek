@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SITTA – Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="CSS/style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <!-- Brand -->
+    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+      <div style="width:35px;height:35px;border-radius:8px;background:#ffffffdf;display:flex;align-items:center;justify-content:center">
+        <!-- <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> -->
+        <img src="Assets/Logo-UT.png" width="52" height="52" alt="">
+      </div>
+      <span style="font-weight:800;color:#fff;font-size:15px;letter-spacing:-.3px">SITTA</span>
+    </div>
+    <!-- Nav Links -->
+    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+      <span class="nav-link active" onclick="location.href='dashboard.html'">Dashboard</span>
+      <span class="nav-link" onclick="location.href='stok.html'">Stok Bahan Ajar</span>
+      <span class="nav-link" onclick="location.href='tracking.html'">Tracking DO</span>
+      <div class="dropdown">
+        <span class="nav-link" style="display:flex;align-items:center;gap:4px">
+          Laporan <svg width="11" height="11" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <div class="dropdown-menu">
+          <span onclick="location.href='dashboard.html?page=monitoring-do'">📦 Monitoring Progress DO</span>
+          <span onclick="location.href='dashboard.html?page=rekap-bahan'">📊 Rekap Bahan Ajar</span>
+        </div>
+      </div>
+      <span class="nav-link" onclick="location.href='dashboard.html?page=history'">History Transaksi</span>
+    </div>
+    <!-- User -->
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+      <div style="text-align:right">
+        <p id="nav-nama" style="color:#fff;font-size:12px;font-weight:600;margin:0"></p>
+        <p id="nav-role" style="color:rgba(255,255,255,.5);font-size:11px;margin:0"></p>
+      </div>
+      <button onclick="doLogout()" style="font-size:12px;padding:6px 14px;border-radius:8px;background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.3);font-family:inherit;cursor:pointer;font-weight:600">Keluar</button>
+    </div>
+  </div>
+</nav>
+
+<div style="max-width:1280px;margin:0 auto;padding:24px 20px">
+
+  <!-- DASHBOARD -->
+  <div id="sub-dashboard" class="sub-page active">
+    <div class="greeting-strip" style="margin-bottom:24px">
+      <p id="greeting-text" style="font-size:20px;font-weight:700;color:#fff;margin:0"></p>
+      <p id="greeting-sub"  style="font-size:13px;color:rgba(255,255,255,.65);margin:4px 0 0"></p>
+      <p id="greeting-time" class="mono" style="font-size:11px;color:rgba(255,255,255,.4);margin:8px 0 0"></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+      <div class="stat-card" style="background:linear-gradient(135deg,#1a3c6e,#1e5491)">
+        <p style="font-size:32px;font-weight:800;margin:0">6</p>
+        <p style="font-size:12px;color:rgba(255,255,255,.65);margin:4px 0 0">Total Pengguna</p>
+      </div>
+      <div class="stat-card" style="background:linear-gradient(135deg,#065f46,#059669)">
+        <p id="stat-total-item" style="font-size:32px;font-weight:800;margin:0">5</p>
+        <p style="font-size:12px;color:rgba(255,255,255,.65);margin:4px 0 0">Bahan Ajar</p>
+      </div>
+      <div class="stat-card" style="background:linear-gradient(135deg,#92400e,#d97706)">
+        <p style="font-size:32px;font-weight:800;margin:0">2</p>
+        <p style="font-size:12px;color:rgba(255,255,255,.65);margin:4px 0 0">DO Aktif</p>
+      </div>
+      <div class="stat-card" style="background:linear-gradient(135deg,#6b21a8,#9333ea)">
+        <p id="stat-total-stok" style="font-size:32px;font-weight:800;margin:0">-</p>
+        <p style="font-size:12px;color:rgba(255,255,255,.65);margin:4px 0 0">Total Stok</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card" style="padding:20px">
+        <h3 style="font-size:14px;font-weight:700;margin:0 0 16px">Akses Cepat</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <button onclick="location.href='stok.html'" style="padding:16px;border-radius:12px;text-align:left;background:#f0f9ff;border:1px solid #bae6fd;cursor:pointer;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+            <div style="font-size:24px;margin-bottom:6px">📚</div>
+            <p style="font-size:12px;font-weight:600;color:#0369a1;margin:0">Stok Bahan Ajar</p>
+          </button>
+          <button onclick="location.href='tracking.html'" style="padding:16px;border-radius:12px;text-align:left;background:#f0fdf4;border:1px solid #bbf7d0;cursor:pointer;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+            <div style="font-size:24px;margin-bottom:6px">🚚</div>
+            <p style="font-size:12px;font-weight:600;color:#15803d;margin:0">Tracking DO</p>
+          </button>
+          <button onclick="location.href='dashboard.html?page=history'" style="padding:16px;border-radius:12px;text-align:left;background:#fefce8;border:1px solid #fef08a;cursor:pointer;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+            <div style="font-size:24px;margin-bottom:6px">🧾</div>
+            <p style="font-size:12px;font-weight:600;color:#a16207;margin:0">History Transaksi</p>
+          </button>
+          <button onclick="location.href='dashboard.html?page=monitoring-do'" style="padding:16px;border-radius:12px;text-align:left;background:#fdf4ff;border:1px solid #e9d5ff;cursor:pointer;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+            <div style="font-size:24px;margin-bottom:6px">📊</div>
+            <p style="font-size:12px;font-weight:600;color:#7e22ce;margin:0">Monitoring DO</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:20px">
+        <h3 style="font-size:14px;font-weight:700;margin:0 0 16px">Status DO Terkini</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:#f8fafc">
+            <div>
+              <p class="mono" style="font-size:12px;font-weight:600;margin:0">#2023001236</p>
+              <p style="font-size:12px;color:var(--muted);margin:2px 0 0">Lutfi Dwi Prayoga · JNT</p>
+            </div>
+            <span class="badge badge-yellow">Dalam Perjalanan</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:#f8fafc">
+            <div>
+              <p class="mono" style="font-size:12px;font-weight:600;margin:0">#2023001234</p>
+              <p style="font-size:12px;color:var(--muted);margin:2px 0 0">Rina Wulandari · JNE</p>
+            </div>
+            <span class="badge badge-yellow">Dalam Perjalanan</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:#f8fafc">
+            <div>
+              <p class="mono" style="font-size:12px;font-weight:600;margin:0">#2023005678</p>
+              <p style="font-size:12px;color:var(--muted);margin:2px 0 0">Agus Pranoto · Pos Indonesia</p>
+            </div>
+            <span class="badge badge-green">Dikirim ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONITORING DO -->
+  <div id="sub-monitoring-do" class="sub-page">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 20px">📦 Monitoring Progress DO Bahan Ajar</h2>
+    <div class="card" style="overflow:hidden">
+      <table>
+        <thead>
+          <tr><th>No. DO</th><th>Nama</th><th>Bahan Ajar</th><th>Ekspedisi</th><th>Progress</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono" style="font-size:12px">#2023001234</td>
+            <td>Rina Wulandari</td>
+            <td style="font-size:13px;color:var(--muted)">Manajemen Keuangan</td>
+            <td>JNE</td>
+            <td style="min-width:150px">
+              <div class="progress-track"><div class="progress-fill" style="width:60%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div>
+              <p style="font-size:11px;color:var(--muted);margin:4px 0 0">3 / 5 tahap (60%)</p>
+            </td>
+            <td><span class="badge badge-yellow">Dalam Perjalanan</span></td>
+          </tr>
+          <tr>
+            <td class="mono" style="font-size:12px">#2023005678</td>
+            <td>Agus Pranoto</td>
+            <td style="font-size:13px;color:var(--muted)">Perkembangan Anak Usia Dini</td>
+            <td>Pos Indonesia</td>
+            <td style="min-width:150px">
+              <div class="progress-track"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,#10b981,#059669)"></div></div>
+              <p style="font-size:11px;color:var(--muted);margin:4px 0 0">6 / 6 tahap (100%)</p>
+            </td>
+            <td><span class="badge badge-green">Dikirim ✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- REKAP BAHAN AJAR -->
+  <div id="sub-rekap-bahan" class="sub-page">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 20px">📊 Rekap Bahan Ajar</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px">
+      <div class="card" style="padding:20px;text-align:center">
+        <p id="rekap-jml-item" style="font-size:32px;font-weight:800;color:var(--primary);margin:0">-</p>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 0">Total Item</p>
+      </div>
+      <div class="card" style="padding:20px;text-align:center">
+        <p id="rekap-jml-stok" style="font-size:32px;font-weight:800;color:#059669;margin:0">-</p>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 0">Total Stok</p>
+      </div>
+      <div class="card" style="padding:20px;text-align:center">
+        <p id="rekap-stok-kritis" style="font-size:32px;font-weight:800;color:#d97706;margin:0">-</p>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 0">Stok Kritis (&lt;200)</p>
+      </div>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <table>
+        <thead><tr><th>Kode Barang</th><th>Nama Bahan Ajar</th><th>Stok</th><th>Porsi (%)</th></tr></thead>
+        <tbody id="tbody-rekap"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="sub-history" class="sub-page">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 20px">🧾 History Transaksi Bahan Ajar</h2>
+    <div class="card" style="overflow:hidden">
+      <table>
+        <thead><tr><th>Tanggal</th><th>No. DO</th><th>Nama</th><th>Bahan Ajar</th><th>Jml</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>2025-08-20</td><td class="mono" style="font-size:12px">#2023001111</td><td>Budi Santoso</td><td>Manajemen Keuangan</td><td>5</td><td>Rp 250.000</td><td><span class="badge badge-green">Selesai</span></td></tr>
+          <tr><td>2025-08-22</td><td class="mono" style="font-size:12px">#2023001234</td><td>Rina Wulandari</td><td>Pengantar Ilmu Komunikasi</td><td>3</td><td>Rp 180.000</td><td><span class="badge badge-yellow">Dalam Perjalanan</span></td></tr>
+          <tr><td>2025-08-23</td><td class="mono" style="font-size:12px">#2023005678</td><td>Agus Pranoto</td><td>Perkembangan Anak Usia Dini</td><td>4</td><td>Rp 220.000</td><td><span class="badge badge-blue">Dikirim</span></td></tr>
+          <tr><td>2025-08-24</td><td class="mono" style="font-size:12px">#2023009999</td><td>Dewi Lestari</td><td>Mikrobiologi Dasar</td><td>2</td><td>Rp 130.000</td><td><span class="badge badge-yellow">Diproses</span></td></tr>
+          <tr><td>2025-08-25</td><td class="mono" style="font-size:12px">#2023008888</td><td>Hendra Gunawan</td><td>Kepemimpinan</td><td>10</td><td>Rp 450.000</td><td><span class="badge badge-green">Selesai</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- Toast -->
+<div id="toast" style="display:none;position:fixed;bottom:24px;right:24px;background:#1a3c6e;color:#fff;padding:14px 20px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9999;animation:popIn .2s ease"></div>
+
+<script src="JS/data.js"></script>
+<script src="JS/script.js"></script>
+<script>
+  // Init halaman dashboard
+  initNavbar();
+  setGreeting();
+  updateStats();
+  renderRekap();
+
+  // Baca query ?page=xxx untuk navigasi antar sub-halaman dari link
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    var pg = params.get('page');
+    if(pg) showSubPage(pg);
+  })();
+
+  function showSubPage(name){
+    document.querySelectorAll('.sub-page').forEach(function(p){ p.classList.remove('active'); });
+    var el = document.getElementById('sub-' + name);
+    if(el) el.classList.add('active');
+  }
+</script>
+</body>
+</html>
